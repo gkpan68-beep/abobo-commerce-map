@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Interactive - Commerces Abobo | UVCI</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Style personnalisé -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <h1>🏪 <span class="violet">Abobo</span> <span class="vert">Commerce Map</span></h1>
+                <p>Rue Professeur Koné Tiémoman - 92 commerces recensés</p>
+            </div>
+            <div class="uvci">
+                <span class="badge-violet">UVCI</span>
+                <span class="badge-vert">PCT 2026</span>
+            </div>
+        </header>
+
+        <main>
+            <aside class="sidebar">
+                <div class="search">
+                    <input type="text" id="search" placeholder="🔍 Rechercher un commerce...">
+                </div>
+                
+                <div class="stats-card">
+                    <h3>📊 Statistiques</h3>
+                    <div class="stat-total">
+                        <span>Total commerces :</span>
+                        <strong id="total">0</strong>
+                    </div>
+                    <div id="categories-stats"></div>
+                </div>
+
+                <div class="filters-card">
+                    <h3>📂 Filtrer par catégorie</h3>
+                    <div id="categories-list"></div>
+                    <button id="resetFilters" class="reset-btn">🔄 Afficher tout</button>
+                </div>
+
+                <div class="info-card">
+                    <h3>ℹ️ À propos</h3>
+                    <p>📍 Enquête terrain - Avril à Mai 2026</p>
+                    <p>🎯 GPS Garmin - 92 points collectés</p>
+                    <p>🗺️ Données : QGIS / PostGIS / GeoServer</p>
+                    <p>📐 Projection : WGS 84 (EPSG:4326)</p>
+                </div>
+            </aside>
+
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 - Projet PCT - Université Virtuelle de Côte d'Ivoire (UVCI)</p>
+            <p class="authors">👩‍🎓 <span class="grace">KPAN MANDOH GRACE</span> & 👨‍🎓 <span class="cedrick">OKOU YVAN CÉDRICK</span></p>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Données -->
+    <script src="zone_etude.js"></script>
+    <script src="rue_kone.js"></script>
+    <script src="commune_abobo.js"></script>
+    <script src="data.js"></script>
+    
+    <!-- Application -->
+    <script src="script.js"></script>
+</body>
+</html>
